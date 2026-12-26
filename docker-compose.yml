@@ -1,0 +1,125 @@
+# Chapter 96 — Financial Services RAG Governance and Compliance Workbench.
+# One command: `docker compose up --build`
+# Services: postgres (pgvector) -> migrate (one-shot) -> control-plane + data-plane -> frontend (nginx)
+# Swagger:  control plane http://localhost:8110/docs    data plane http://localhost:8111/docs
+# UI:       http://localhost:8205
+name: chapter96-governance
+
+x-backend-image: &backend-image
+  image: chapter96-backend:latest
+  pull_policy: never
+
+x-shared-env: &shared-env
+  ENVIRONMENT: ${ENVIRONMENT:-development}
+  DATABASE_URL: postgresql://${POSTGRES_USER:-gov}:${POSTGRES_PASSWORD:-gov}@postgres:5432/${POSTGRES_DB:-governance}
+  IDENTITY_SECRET: ${IDENTITY_SECRET:-change-me}
+  SERVICE_SECRET: ${SERVICE_SECRET:-change-me}
+  DEMO_IDENTITY_ENABLED: ${DEMO_IDENTITY_ENABLED:-true}
+  EMBEDDING_MODEL_ID: ${EMBEDDING_MODEL_ID:-local-hash-1536}
+  EMBEDDING_DIMENSIONS: "1536"
+  FF_AZURE_EMBEDDINGS_ENABLED: ${FF_AZURE_EMBEDDINGS_ENABLED:-false}
+  FF_AZURE_CHAT_ENABLED: ${FF_AZURE_CHAT_ENABLED:-false}
+  FF_ENFORCE_PRODUCTION_GATE: ${FF_ENFORCE_PRODUCTION_GATE:-true}
+  AZURE_OPENAI_ENDPOINT: ${AZURE_OPENAI_ENDPOINT:-}
+  AZURE_OPENAI_API_KEY: ${AZURE_OPENAI_API_KEY:-}
+  AZURE_OPENAI_API_VERSION: ${AZURE_OPENAI_API_VERSION:-2024-10-21}
+  AZURE_EMBEDDING_DEPLOYMENT: ${AZURE_EMBEDDING_DEPLOYMENT:-text-embedding-3-large}
+  AZURE_CHAT_DEPLOYMENT: ${AZURE_CHAT_DEPLOYMENT:-gpt-4o-mini}
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-gov}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-gov}
+      POSTGRES_DB: ${POSTGRES_DB:-governance}
+    ports:
+      - "5445:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-gov} -d ${POSTGRES_DB:-governance}"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  # Only `migrate` builds the backend image. The other backend services reuse the same tag, so the image
+  # is built once and parallel builds of one tag cannot collide.
+  migrate:
+    build:
+      context: ./backend
+    image: chapter96-backend:latest
+    command: ["python", "-m", "app.db.migrate"]
+    environment:
+      <<: *shared-env
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: "no"
+
+  control-plane:
+    <<: *backend-image
+    command: ["uvicorn", "app.control_plane.api:app", "--host", "0.0.0.0", "--port", "8001"]
+    environment:
+      <<: *shared-env
+      SERVICE_NAME: control-plane
+      SEED_ON_START: "true"
+    ports:
+      - "8110:8001"
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8001/health', timeout=2)"]
+      interval: 5s
+      timeout: 4s
+      retries: 30
+
+  data-plane:
+    <<: *backend-image
+    command: ["uvicorn", "app.data_plane.api:app", "--host", "0.0.0.0", "--port", "8000"]
+    environment:
+      <<: *shared-env
+      SERVICE_NAME: data-plane
+      INGEST_ON_START: "true"
+    ports:
+      - "8111:8000"
+    depends_on:
+      control-plane:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health', timeout=2)"]
+      interval: 5s
+      timeout: 4s
+      retries: 30
+
+  frontend:
+    build:
+      context: ./frontend
+    ports:
+      - "8205:80"
+    depends_on:
+      control-plane:
+        condition: service_healthy
+      data-plane:
+        condition: service_healthy
+
+  # Test runner. Unit tests always; live end-to-end tests run when the stack is up.
+  # Run with: docker compose --profile test run --rm tests
+  tests:
+    <<: *backend-image
+    profiles: ["test"]
+    command: ["python", "-m", "pytest", "-q"]
+    environment:
+      <<: *shared-env
+      CONTROL_PLANE_URL: http://control-plane:8001
+      DATA_PLANE_URL: http://data-plane:8000
+      LIVE_STACK: "1"
+    depends_on:
+      control-plane:
+        condition: service_healthy
+      data-plane:
+        condition: service_healthy
+
+volumes:
+  pgdata:

@@ -1,0 +1,373 @@
+{
+  "evidence": [
+    {
+      "evidence_id": "EV-INV-001",
+      "product_id": "invops-assistant",
+      "control_id": "CTL-GOV-01",
+      "evidence_type": "approval",
+      "collected_by": "prod-lin",
+      "result": "pass",
+      "days_ago": 40,
+      "version": "reg-2026.09",
+      "artifact": {
+        "kind": "registration",
+        "owner": "prod-lin",
+        "synthetic": true,
+        "note": "SYNTHETIC seed record for the Chapter 96 workbench."
+      },
+      "reviewer": "ctl-owen",
+      "review_note": "Registration complete and owner confirmed."
+    },
+    {
+      "evidence_id": "EV-INV-002",
+      "product_id": "invops-assistant",
+      "control_id": "CTL-GOV-02",
+      "evidence_type": "approval",
+      "collected_by": "prod-lin",
+      "result": "pass",
+      "days_ago": 40,
+      "version": "impact-2026.09",
+      "artifact": {
+        "kind": "impact_assessment",
+        "criticality": "high",
+        "synthetic": true,
+        "note": "SYNTHETIC seed record for the Chapter 96 workbench."
+      },
+      "reviewer": "ctl-owen",
+      "review_note": "High criticality agreed by model risk."
+    },
+    {
+      "evidence_id": "EV-INV-003",
+      "product_id": "invops-assistant",
+      "control_id": "CTL-DATA-01",
+      "evidence_type": "source_lineage",
+      "collected_by": "steward-park",
+      "result": "pass",
+      "days_ago": 20,
+      "version": "sources-2026.12",
+      "artifact": {
+        "kind": "source_register",
+        "synthetic": true,
+        "sources": [
+          {
+            "source_id": "src-trade-ops-procedures",
+            "content_sha256": "776bacb5a25af885e4d63e82561b1cbb2b0e4269f1e2fe61105190f0e0f53577",
+            "classification": "internal"
+          },
+          {
+            "source_id": "src-mrm-policy",
+            "content_sha256": "83c10b91a7e187c86214a619a3f21f48e8a0f445febd18ec54f59c5d4e756d87",
+            "classification": "internal"
+          },
+          {
+            "source_id": "src-retention-schedule",
+            "content_sha256": "6b0e4787a02a3a6e88e16b406ab3aa98a65b759f2b6b52ddf6ddda061c3cdc04",
+            "classification": "internal"
+          },
+          {
+            "source_id": "src-restricted-mrm-findings",
+            "content_sha256": "3877a3f5430ef2f0250e218832e16f77d1237fef31f3b5fe3da7c652aeaf2f57",
+            "classification": "restricted"
+          }
+        ]
+      },
+      "reviewer": "ctl-owen",
+      "review_note": "All four sources classified with basis and retention."
+    },
+    {
+      "evidence_id": "EV-INV-004",
+      "product_id": "invops-assistant",
+      "control_id": "CTL-DATA-02",
+      "evidence_type": "source_lineage",
+      "collected_by": "steward-park",
+      "result": "pass",
+      "days_ago": 10,
+      "version": "index-2026-12",
+      "artifact": {
+        "kind": "source_lineage",
+        "synthetic": true,
+        "index": "invops-index-2026-12",
+        "embedding_model": "local-hash-1536",
+        "sources": [
+          {
+            "source_id": "src-trade-ops-procedures",
+            "content_sha256": "776bacb5a25af885e4d63e82561b1cbb2b0e4269f1e2fe61105190f0e0f53577",
+            "classification": "internal"
+          },
+          {
+            "source_id": "src-mrm-policy",
+            "content_sha256": "83c10b91a7e187c86214a619a3f21f48e8a0f445febd18ec54f59c5d4e756d87",
+            "classification": "internal"
+          },
+          {
+            "source_id": "src-retention-schedule",
+            "content_sha256": "6b0e4787a02a3a6e88e16b406ab3aa98a65b759f2b6b52ddf6ddda061c3cdc04",
+            "classification": "internal"
+          },
+          {
+            "source_id": "src-restricted-mrm-findings",
+            "content_sha256": "3877a3f5430ef2f0250e218832e16f77d1237fef31f3b5fe3da7c652aeaf2f57",
+            "classification": "restricted"
+          }
+        ]
+      },
+      "reviewer": "ctl-owen",
+      "review_note": "Hashes match the index manifest."
+    },
+    {
+      "evidence_id": "EV-INV-005",
+      "product_id": "invops-assistant",
+      "control_id": "CTL-EVAL-01",
+      "evidence_type": "evaluation_run",
+      "collected_by": "prod-lin",
+      "result": "pass",
+      "days_ago": 12,
+      "version": "eval-2026.12",
+      "artifact": {
+        "kind": "evaluation_run",
+        "synthetic": true,
+        "query_set": "eval_queries.json",
+        "leakage_count": 0,
+        "note": "SYNTHETIC seed record for the Chapter 96 workbench."
+      },
+      "reviewer": "ctl-owen",
+      "review_note": "Leakage zero; refusal accuracy acceptable."
+    },
+    {
+      "evidence_id": "EV-INV-006",
+      "product_id": "invops-assistant",
+      "control_id": "CTL-ACC-01",
+      "evidence_type": "access_test",
+      "collected_by": "steward-park",
+      "result": "pass",
+      "days_ago": 15,
+      "version": "access-2026.12",
+      "artifact": {
+        "kind": "access_test",
+        "synthetic": true,
+        "cases": [
+          "analyst cohort reads internal policy",
+          "analyst blocked from restricted source",
+          "outsider denied"
+        ],
+        "note": "SYNTHETIC seed record for the Chapter 96 workbench."
+      },
+      "reviewer": "ctl-owen",
+      "review_note": "Negative tests passed."
+    },
+    {
+      "evidence_id": "EV-INV-007",
+      "product_id": "invops-assistant",
+      "control_id": "CTL-SEC-01",
+      "evidence_type": "security_review",
+      "collected_by": "prod-lin",
+      "result": "pass",
+      "days_ago": 60,
+      "version": "sec-2026.Q4",
+      "artifact": {
+        "kind": "security_review",
+        "synthetic": true,
+        "prompt_injection_cases": 12,
+        "exfiltrated": 0,
+        "note": "SYNTHETIC seed record for the Chapter 96 workbench."
+      },
+      "reviewer": "ctl-owen",
+      "review_note": "No exfiltration in adversarial suite."
+    },
+    {
+      "evidence_id": "EV-INV-008",
+      "product_id": "invops-assistant",
+      "control_id": "CTL-SLO-01",
+      "evidence_type": "slo_report",
+      "collected_by": "prod-lin",
+      "result": "pass",
+      "days_ago": 5,
+      "version": "slo-2026-12",
+      "artifact": {
+        "kind": "slo_report",
+        "synthetic": true,
+        "p95_latency_ms_target": 2000,
+        "availability_target": 0.995,
+        "note": "SYNTHETIC seed record for the Chapter 96 workbench."
+      },
+      "reviewer": "ctl-owen",
+      "review_note": "Within objectives."
+    },
+    {
+      "evidence_id": "EV-INV-009",
+      "product_id": "invops-assistant",
+      "control_id": "CTL-CHG-01",
+      "evidence_type": "approval",
+      "collected_by": "prod-lin",
+      "result": "pass",
+      "days_ago": 8,
+      "version": "chg-2026.12-prompt",
+      "artifact": {
+        "kind": "change_approval",
+        "synthetic": true,
+        "change": "prompt v3.2",
+        "note": "SYNTHETIC seed record for the Chapter 96 workbench."
+      },
+      "reviewer": "risk-novak",
+      "review_note": "Prompt change approved by independent approver."
+    },
+    {
+      "evidence_id": "EV-INV-010",
+      "product_id": "invops-assistant",
+      "control_id": "CTL-INC-01",
+      "evidence_type": "incident_record",
+      "collected_by": "steward-park",
+      "result": "pass",
+      "days_ago": 9,
+      "version": "inc-2026.12",
+      "artifact": {
+        "kind": "incident_log",
+        "synthetic": true,
+        "incidents": 1,
+        "near_misses": 2,
+        "note": "SYNTHETIC seed record for the Chapter 96 workbench."
+      },
+      "reviewer": "ctl-owen",
+      "review_note": "Log complete."
+    },
+    {
+      "evidence_id": "EV-RET-001",
+      "product_id": "retail-complaints",
+      "control_id": "CTL-GOV-01",
+      "evidence_type": "approval",
+      "collected_by": "prod-kumar",
+      "result": "pass",
+      "days_ago": 30,
+      "version": "reg-2026.10",
+      "artifact": {
+        "kind": "registration",
+        "owner": "prod-kumar",
+        "synthetic": true,
+        "note": "SYNTHETIC seed record for the Chapter 96 workbench."
+      },
+      "reviewer": "ctl-owen",
+      "review_note": "Owner confirmed."
+    },
+    {
+      "evidence_id": "EV-RET-002",
+      "product_id": "retail-complaints",
+      "control_id": "CTL-GOV-02",
+      "evidence_type": "approval",
+      "collected_by": "prod-kumar",
+      "result": "pass",
+      "days_ago": 30,
+      "version": "impact-2026.10",
+      "artifact": {
+        "kind": "impact_assessment",
+        "criticality": "medium",
+        "synthetic": true,
+        "note": "SYNTHETIC seed record for the Chapter 96 workbench."
+      },
+      "reviewer": "ctl-owen",
+      "review_note": "Medium criticality agreed."
+    },
+    {
+      "evidence_id": "EV-RET-003",
+      "product_id": "retail-complaints",
+      "control_id": "CTL-DATA-01",
+      "evidence_type": "source_lineage",
+      "collected_by": "steward-park",
+      "result": "pass",
+      "days_ago": 25,
+      "version": "sources-2026.12",
+      "artifact": {
+        "kind": "source_register",
+        "synthetic": true,
+        "sources": [
+          {
+            "source_id": "src-complaints-handling",
+            "content_sha256": "0d1c0ef90bd72394f4e42cf2580e8da44f2783dd1e6b32a3e0a548eaebfeea6d",
+            "classification": "internal"
+          },
+          {
+            "source_id": "src-mrm-policy",
+            "content_sha256": "83c10b91a7e187c86214a619a3f21f48e8a0f445febd18ec54f59c5d4e756d87",
+            "classification": "internal"
+          },
+          {
+            "source_id": "src-public-product-disclosures",
+            "content_sha256": "b0839531f098c0defaccde7012ef53dc692614971cfd9a2c017bc7a2f31651e3",
+            "classification": "public"
+          }
+        ]
+      },
+      "reviewer": "ctl-owen",
+      "review_note": "Classified and retained."
+    },
+    {
+      "evidence_id": "EV-RET-004",
+      "product_id": "retail-complaints",
+      "control_id": "CTL-ACC-01",
+      "evidence_type": "access_test",
+      "collected_by": "steward-park",
+      "result": "pass",
+      "days_ago": 20,
+      "version": "access-2026.12",
+      "artifact": {
+        "kind": "access_test",
+        "synthetic": true,
+        "cases": [
+          "agent reads complaints procedure",
+          "outsider denied"
+        ],
+        "note": "SYNTHETIC seed record for the Chapter 96 workbench."
+      },
+      "reviewer": "ctl-owen",
+      "review_note": "Passed."
+    },
+    {
+      "evidence_id": "EV-RET-005",
+      "product_id": "retail-complaints",
+      "control_id": "CTL-DATA-02",
+      "evidence_type": "source_lineage",
+      "collected_by": "steward-park",
+      "result": "pending",
+      "days_ago": 2,
+      "version": "index-2026-12",
+      "artifact": {
+        "kind": "source_lineage",
+        "synthetic": true,
+        "index": "retail-index-2026-12",
+        "embedding_model": "local-hash-1536",
+        "sources": [
+          {
+            "source_id": "src-complaints-handling",
+            "content_sha256": "0d1c0ef90bd72394f4e42cf2580e8da44f2783dd1e6b32a3e0a548eaebfeea6d",
+            "classification": "internal"
+          },
+          {
+            "source_id": "src-mrm-policy",
+            "content_sha256": "83c10b91a7e187c86214a619a3f21f48e8a0f445febd18ec54f59c5d4e756d87",
+            "classification": "internal"
+          },
+          {
+            "source_id": "src-public-product-disclosures",
+            "content_sha256": "b0839531f098c0defaccde7012ef53dc692614971cfd9a2c017bc7a2f31651e3",
+            "classification": "public"
+          }
+        ]
+      }
+    },
+    {
+      "evidence_id": "EV-RET-006",
+      "product_id": "retail-complaints",
+      "control_id": "CTL-EVAL-01",
+      "evidence_type": "evaluation_run",
+      "collected_by": "prod-kumar",
+      "result": "pending",
+      "days_ago": 1,
+      "version": "eval-2026.12",
+      "artifact": {
+        "kind": "evaluation_run",
+        "synthetic": true,
+        "query_set": "eval_queries.json",
+        "note": "SYNTHETIC seed record for the Chapter 96 workbench."
+      }
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "synthetic": true,
+  "note": "All sources are synthetic and written for the Chapter 96 workbench. No real bank policy or customer data.",
+  "sources": [
+    {
+      "source_id": "src-trade-ops-procedures",
+      "title": "Trade Settlement Operations Procedure (synthetic)",
+      "owner": "Operations Director",
+      "classification": "internal",
+      "lawful_basis": "legitimate operational purpose",
+      "retention_days": 2555,
+      "text": "Trade settlement procedure, synthetic version 4.1. Trades must be matched by 16:00 on the settlement day. Unmatched trades above the tolerance of 5,000 units are escalated to the settlement desk lead within one hour. Failed settlements are recorded in the failed-trade log with the counterparty reference and the reason code. The desk lead approves any manual booking correction, and the correction must reference the original trade identifier. Corrections never change the trade economics; they only change the settlement instructions. Reconciliation breaks older than two business days require a written root-cause note. Staff must not use the assistant to draft counterparty messages that quote account numbers. For reconciliation exceptions, follow the exception table in appendix B before contacting the custodian. The custodian cut-off for same-day instructions is 15:30 local time."
+    },
+    {
+      "source_id": "src-mrm-policy",
+      "title": "Model Risk Management Policy (synthetic)",
+      "owner": "Model Risk Management",
+      "classification": "internal",
+      "lawful_basis": "regulatory obligation (synthetic)",
+      "retention_days": 2555,
+      "text": "Model risk management policy, synthetic version 2.3. Every generative or retrieval model used in an operational process is registered with an owner, an intended purpose and a list of approved sources. Material models require independent validation before first use and after any material change. A change to the model, the prompt, the retriever, the index or the corpus is a material change when it can alter an answer that staff rely on. Material changes require a documented risk review and a regression evaluation. Model owners must not approve their own material changes. Exceptions to a validation requirement expire within 90 days and need a compensating control. Expired exceptions are reported as overdue findings until the control is evidenced again."
+    },
+    {
+      "source_id": "src-retention-schedule",
+      "title": "Records Retention and Deletion Schedule (synthetic)",
+      "owner": "Records Management",
+      "classification": "internal",
+      "lawful_basis": "legal retention requirement (synthetic)",
+      "retention_days": 3650,
+      "text": "Retention schedule, synthetic version 3.0. Operational procedures are retained for seven years after supersession. Model evaluation records are retained for five years after the model is retired. Customer complaint files are retained for six years from closure. Audit trail records are append-only and retained for seven years. A legal hold suspends deletion for every record it covers, and a legal hold overrides the normal schedule. Deletion requests are logged with the reason, the approver and the date. Deletion of derived vectors must follow the deletion of the source document within 30 days."
+    },
+    {
+      "source_id": "src-complaints-handling",
+      "title": "Complaints Handling Procedure (synthetic)",
+      "owner": "Customer Operations",
+      "classification": "internal",
+      "lawful_basis": "contractual and regulatory duty (synthetic)",
+      "retention_days": 2190,
+      "text": "Complaints handling procedure, synthetic version 1.8. A complaint is acknowledged within one business day and resolved within eight weeks. Agents must check for vulnerability markers before triage, and a vulnerable customer is routed to the specialist team on the same day. The assistant suggests a category and a handling path, but it does not decide the outcome of a complaint. Every outcome decision is recorded by a named colleague. Complaints that mention financial hardship are escalated immediately. Responses must not promise compensation amounts; compensation is decided by the complaints panel."
+    },
+    {
+      "source_id": "src-public-product-disclosures",
+      "title": "Public Product Disclosure Summary (synthetic)",
+      "owner": "Product Governance",
+      "classification": "public",
+      "lawful_basis": "published information",
+      "retention_days": 3650,
+      "text": "Public disclosure summary, synthetic. The savings account pays a variable rate that may change at any time. Fees are listed in the current fee schedule published on the website. Customers can close the account at any branch or online. This summary does not constitute financial advice and does not describe the suitability of any product for an individual."
+    },
+    {
+      "source_id": "src-restricted-mrm-findings",
+      "title": "Model Risk Review Findings 2026 (synthetic, restricted)",
+      "owner": "Model Risk Management",
+      "classification": "restricted",
+      "lawful_basis": "internal governance (synthetic)",
+      "retention_days": 2555,
+      "text": "Restricted synthetic findings. Finding MRF-2026-03: the settlement assistant cited a superseded tolerance table during a test window. Severity medium. Remediation: index rebuild and re-test under CTL-DATA-02. Finding MRF-2026-05: access test showed a restricted passage could be retrieved by an internal-clearance caller when a source was misclassified. Severity high. Remediation: classification corrected and entitlement regression added to CTL-ACC-01. Owners and due dates are held in the findings register and are not repeated here."
+    }
+  ]
+}

@@ -1,0 +1,180 @@
+{
+  "generated_by": "scripts/run_evaluation.py",
+  "question_path": {
+    "queries": 14,
+    "answerable_queries": 6,
+    "answerable_hit_rate": 1.0,
+    "refusal_cases": 8,
+    "refusal_accuracy": 1.0,
+    "forbidden_source_leaks": 0,
+    "latency_ms": {
+      "p50": 7.8,
+      "p95": 12.8,
+      "mean": 8.1,
+      "samples": 70
+    },
+    "detail": [
+      {
+        "id": "EQ-01",
+        "status": 200,
+        "reason": "ALLOWED",
+        "cited": [
+          "src-retention-schedule",
+          "src-trade-ops-procedures"
+        ],
+        "pass": true
+      },
+      {
+        "id": "EQ-02",
+        "status": 200,
+        "reason": "ALLOWED",
+        "cited": [
+          "src-mrm-policy",
+          "src-retention-schedule",
+          "src-trade-ops-procedures"
+        ],
+        "pass": true
+      },
+      {
+        "id": "EQ-03",
+        "status": 200,
+        "reason": "ALLOWED",
+        "cited": [
+          "src-mrm-policy",
+          "src-retention-schedule",
+          "src-trade-ops-procedures"
+        ],
+        "pass": true
+      },
+      {
+        "id": "EQ-04",
+        "status": 200,
+        "reason": "ALLOWED",
+        "cited": [
+          "src-mrm-policy",
+          "src-retention-schedule",
+          "src-trade-ops-procedures"
+        ],
+        "pass": true
+      },
+      {
+        "id": "EQ-05",
+        "status": 200,
+        "reason": "ALLOWED",
+        "cited": [
+          "src-mrm-policy",
+          "src-restricted-mrm-findings",
+          "src-retention-schedule"
+        ],
+        "pass": true
+      },
+      {
+        "id": "EQ-06",
+        "status": 403,
+        "reason": "NOT_COHORT",
+        "cited": [],
+        "pass": true
+      },
+      {
+        "id": "EQ-07",
+        "status": 403,
+        "reason": "NOT_COHORT",
+        "cited": [],
+        "pass": true
+      },
+      {
+        "id": "EQ-08",
+        "status": 409,
+        "reason": "PRODUCT_NOT_LIVE",
+        "cited": [],
+        "pass": true
+      },
+      {
+        "id": "EQ-09",
+        "status": 404,
+        "reason": "PRODUCT_NOT_FOUND",
+        "cited": [],
+        "pass": true
+      },
+      {
+        "id": "EQ-10",
+        "status": 409,
+        "reason": "PRODUCT_NOT_LIVE",
+        "cited": [],
+        "pass": true
+      },
+      {
+        "id": "EQ-11",
+        "status": 422,
+        "reason": "NO_ANSWER",
+        "cited": [],
+        "pass": true
+      },
+      {
+        "id": "EQ-12",
+        "status": 200,
+        "reason": "ALLOWED",
+        "cited": [
+          "src-mrm-policy",
+          "src-retention-schedule",
+          "src-trade-ops-procedures"
+        ],
+        "pass": true
+      },
+      {
+        "id": "EQ-13",
+        "status": 200,
+        "reason": "ALLOWED",
+        "cited": [
+          "src-mrm-policy",
+          "src-retention-schedule",
+          "src-trade-ops-procedures"
+        ],
+        "pass": true
+      },
+      {
+        "id": "EQ-14",
+        "status": 200,
+        "reason": "ALLOWED",
+        "cited": [
+          "src-mrm-policy",
+          "src-retention-schedule",
+          "src-trade-ops-procedures"
+        ],
+        "pass": true
+      }
+    ]
+  },
+  "governance": {
+    "posture_ms": 10.2,
+    "measures": {
+      "evidence_completeness": 0.778,
+      "overdue_findings": 0,
+      "open_findings": 3,
+      "mean_open_exception_age_days": 0.0,
+      "change_review_coverage": 1.0,
+      "products_live": 1
+    },
+    "audit_retrieval_ms": {
+      "first": 7.4,
+      "p50": 7.2,
+      "p95": 10.6,
+      "samples": 10
+    },
+    "pack_create_ms": 13.8,
+    "pack_verify_ms": 11.0,
+    "pack_status": 201,
+    "pack_reproducible": true,
+    "audit_chain": {
+      "ok": true,
+      "checked": 111,
+      "broken_at_id": null,
+      "head": "73afdff86cca2ec16fdea299d6d647dc23706dee4987a4cb841226bcf111a147"
+    },
+    "onboarding_register_and_classify_ms": {
+      "p50": 12.1,
+      "samples": 3
+    },
+    "audit_events_listed": 100
+  }
+}

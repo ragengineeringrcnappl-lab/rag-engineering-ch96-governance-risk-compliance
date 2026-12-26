@@ -1,0 +1,103 @@
+{
+  "products": [
+    {
+      "product_id": "invops-assistant",
+      "name": "Investment Operations Policy Assistant (synthetic)",
+      "domain": "investment_operations",
+      "purpose": "Answers operations staff questions about trade settlement, reconciliation and model risk policy from approved procedures only. It gives no investment advice and does not contact customers.",
+      "owner_id": "prod-lin",
+      "user_cohort": "investment_operations",
+      "criticality": "high",
+      "lifecycle_state": "live",
+      "approved_sources": [
+        "src-trade-ops-procedures",
+        "src-mrm-policy",
+        "src-retention-schedule",
+        "src-restricted-mrm-findings"
+      ],
+      "model_versions": {
+        "answerer": "extractive-local",
+        "embedding": "local-hash-1536",
+        "prompt": "v3.2"
+      },
+      "risks": [
+        {
+          "risk_id": "RSK-INV-001",
+          "scenario": "A superseded settlement procedure is cited after a rule change",
+          "category": "operational",
+          "likelihood": 3,
+          "impact": 4,
+          "controls": [
+            "CTL-DATA-02",
+            "CTL-CHG-01"
+          ],
+          "owner_id": "prod-lin",
+          "treatment": "mitigate",
+          "due_date": "2027-03-31"
+        },
+        {
+          "risk_id": "RSK-INV-002",
+          "scenario": "Restricted model-risk findings are disclosed to a cohort without restricted clearance",
+          "category": "access",
+          "likelihood": 2,
+          "impact": 5,
+          "controls": [
+            "CTL-ACC-01"
+          ],
+          "owner_id": "sec-reyes",
+          "treatment": "mitigate",
+          "due_date": "2026-11-30",
+          "classification": "restricted"
+        },
+        {
+          "risk_id": "RSK-INV-003",
+          "scenario": "A model upgrade changes answer behaviour without re-validation",
+          "category": "model",
+          "likelihood": 2,
+          "impact": 3,
+          "controls": [
+            "CTL-EVAL-01"
+          ],
+          "owner_id": "prod-lin",
+          "treatment": "mitigate",
+          "due_date": "2027-06-30"
+        }
+      ]
+    },
+    {
+      "product_id": "retail-complaints",
+      "name": "Retail Complaints Triage Assistant (synthetic)",
+      "domain": "retail_banking",
+      "purpose": "Helps complaints handlers find the approved complaints procedure and suggest a handling category. It never decides the outcome of a complaint.",
+      "owner_id": "prod-kumar",
+      "user_cohort": "retail_banking",
+      "criticality": "medium",
+      "lifecycle_state": "evidence_pending",
+      "approved_sources": [
+        "src-complaints-handling",
+        "src-mrm-policy",
+        "src-public-product-disclosures"
+      ],
+      "model_versions": {
+        "answerer": "extractive-local",
+        "embedding": "local-hash-1536",
+        "prompt": "v1.4"
+      },
+      "risks": [
+        {
+          "risk_id": "RSK-RET-001",
+          "scenario": "Complaint triage misroutes a vulnerable customer to the standard queue",
+          "category": "conduct",
+          "likelihood": 2,
+          "impact": 4,
+          "controls": [
+            "CTL-EVAL-01"
+          ],
+          "owner_id": "prod-kumar",
+          "treatment": "mitigate",
+          "due_date": "2027-02-28"
+        }
+      ]
+    }
+  ]
+}

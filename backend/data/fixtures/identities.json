@@ -1,0 +1,141 @@
+{
+  "identities": [
+    {
+      "user_id": "prod-lin",
+      "display_name": "Lena Ortiz \u00b7 RAG product owner (Investment Operations)",
+      "roles": [
+        "product_owner"
+      ],
+      "domain": "investment_operations",
+      "cohorts": [
+        "investment_operations"
+      ],
+      "clearance": "internal"
+    },
+    {
+      "user_id": "prod-kumar",
+      "display_name": "Ravi Kumar \u00b7 RAG product owner (Retail Banking)",
+      "roles": [
+        "product_owner"
+      ],
+      "domain": "retail_banking",
+      "cohorts": [
+        "retail_banking"
+      ],
+      "clearance": "internal"
+    },
+    {
+      "user_id": "ctl-owen",
+      "display_name": "Maya Owen \u00b7 Control owner (Enterprise Risk)",
+      "roles": [
+        "control_owner"
+      ],
+      "domain": "enterprise_risk",
+      "cohorts": [
+        "investment_operations",
+        "retail_banking"
+      ],
+      "clearance": "internal"
+    },
+    {
+      "user_id": "risk-novak",
+      "display_name": "Dana Novak \u00b7 Model risk manager and risk approver",
+      "roles": [
+        "risk_approver"
+      ],
+      "domain": "enterprise_risk",
+      "cohorts": [
+        "investment_operations",
+        "retail_banking"
+      ],
+      "clearance": "restricted"
+    },
+    {
+      "user_id": "comp-diaz",
+      "display_name": "Elena Diaz \u00b7 Compliance officer",
+      "roles": [
+        "compliance_officer"
+      ],
+      "domain": "compliance",
+      "cohorts": [
+        "investment_operations",
+        "retail_banking"
+      ],
+      "clearance": "internal"
+    },
+    {
+      "user_id": "sec-reyes",
+      "display_name": "Tomas Reyes \u00b7 Information security lead",
+      "roles": [
+        "control_owner",
+        "infosec_lead"
+      ],
+      "domain": "information_security",
+      "cohorts": [],
+      "clearance": "restricted"
+    },
+    {
+      "user_id": "steward-park",
+      "display_name": "Grace Park \u00b7 Data steward",
+      "roles": [
+        "data_steward"
+      ],
+      "domain": "data_governance",
+      "cohorts": [
+        "investment_operations",
+        "retail_banking"
+      ],
+      "clearance": "internal"
+    },
+    {
+      "user_id": "plat-ops",
+      "display_name": "Sam Wu \u00b7 Platform owner",
+      "roles": [
+        "platform_owner"
+      ],
+      "domain": "platform",
+      "cohorts": [],
+      "clearance": "internal"
+    },
+    {
+      "user_id": "aud-patel",
+      "display_name": "Priya Patel \u00b7 Internal auditor",
+      "roles": [
+        "auditor"
+      ],
+      "domain": "internal_audit",
+      "cohorts": [],
+      "clearance": "restricted"
+    },
+    {
+      "user_id": "analyst-hale",
+      "display_name": "Noah Hale \u00b7 Investment operations analyst",
+      "roles": [],
+      "domain": "investment_operations",
+      "cohorts": [
+        "investment_operations"
+      ],
+      "clearance": "internal"
+    },
+    {
+      "user_id": "agent-zoe",
+      "display_name": "Zoe Mensah \u00b7 Retail contact-centre agent",
+      "roles": [],
+      "domain": "retail_banking",
+      "cohorts": [
+        "retail_banking"
+      ],
+      "clearance": "internal"
+    },
+    {
+      "user_id": "outsider-moss",
+      "display_name": "Ken Moss \u00b7 Wealth desk (not in any product cohort)",
+      "roles": [],
+      "domain": "wealth_management",
+      "cohorts": [
+        "wealth_management"
+      ],
+      "clearance": "internal"
+    }
+  ]
+}

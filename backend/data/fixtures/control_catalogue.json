@@ -1,0 +1,177 @@
+{
+  "controls": [
+    {
+      "control_id": "CTL-GOV-01",
+      "family": "Governance",
+      "title": "Accountable product ownership",
+      "objective": "Every RAG product has one named accountable owner, and the owner is never the approver of the product's own material decisions.",
+      "owner_role": "product_owner",
+      "applies_to": [
+        "low",
+        "medium",
+        "high",
+        "critical"
+      ],
+      "test_procedure": "Confirm the owner on record; confirm no approval in the audit trail was made by the owner for a material decision.",
+      "frequency": "quarterly",
+      "evidence_type": "approval",
+      "validity_days": 365,
+      "escalation_route": "Model risk committee"
+    },
+    {
+      "control_id": "CTL-GOV-02",
+      "family": "Governance",
+      "title": "Criticality classification",
+      "objective": "Each product is classified low, medium, high or critical from its use-case impact assessment, and the required control set follows from that class.",
+      "owner_role": "product_owner",
+      "applies_to": [
+        "low",
+        "medium",
+        "high",
+        "critical"
+      ],
+      "test_procedure": "Compare the recorded criticality with the signed impact assessment and the control selection.",
+      "frequency": "quarterly",
+      "evidence_type": "approval",
+      "validity_days": 365,
+      "escalation_route": "Model risk committee"
+    },
+    {
+      "control_id": "CTL-DATA-01",
+      "family": "Data",
+      "title": "Source classification and lawful basis",
+      "objective": "Every source has a classification, a lawful or purpose basis and a retention period before the product may use it.",
+      "owner_role": "data_steward",
+      "applies_to": [
+        "low",
+        "medium",
+        "high",
+        "critical"
+      ],
+      "test_procedure": "Sample registered sources; confirm each has classification, basis and retention, and that deletion follows the schedule.",
+      "frequency": "quarterly",
+      "evidence_type": "source_lineage",
+      "validity_days": 90,
+      "escalation_route": "Data governance council"
+    },
+    {
+      "control_id": "CTL-DATA-02",
+      "family": "Data",
+      "title": "Index lineage and integrity",
+      "objective": "Every vector traces to an approved source by content hash, and the index is rebuilt after any source change.",
+      "owner_role": "data_steward",
+      "applies_to": [
+        "medium",
+        "high",
+        "critical"
+      ],
+      "test_procedure": "Recompute source hashes and compare them with the index manifest; confirm no unapproved source is indexed.",
+      "frequency": "monthly",
+      "evidence_type": "source_lineage",
+      "validity_days": 90,
+      "escalation_route": "Data governance council"
+    },
+    {
+      "control_id": "CTL-EVAL-01",
+      "family": "Quality",
+      "title": "Pre-release regression evaluation",
+      "objective": "A prompt, model, retriever or index change does not regress groundedness, source leakage or refusal accuracy.",
+      "owner_role": "control_owner",
+      "applies_to": [
+        "medium",
+        "high",
+        "critical"
+      ],
+      "test_procedure": "Run the fixed evaluation set before and after the change; leakage must be zero and refusal accuracy must not fall.",
+      "frequency": "per_change",
+      "evidence_type": "evaluation_run",
+      "validity_days": 90,
+      "escalation_route": "Model risk manager"
+    },
+    {
+      "control_id": "CTL-ACC-01",
+      "family": "Access",
+      "title": "Entitlement and attribute-based access test",
+      "objective": "Only members of the product cohort with sufficient clearance receive answers and citations.",
+      "owner_role": "control_owner",
+      "applies_to": [
+        "low",
+        "medium",
+        "high",
+        "critical"
+      ],
+      "test_procedure": "Run negative entitlement tests for each cohort and clearance; restricted sources must never appear for internal clearance.",
+      "frequency": "quarterly",
+      "evidence_type": "access_test",
+      "validity_days": 90,
+      "escalation_route": "Information security lead"
+    },
+    {
+      "control_id": "CTL-SEC-01",
+      "family": "Security",
+      "title": "Security review and prompt-injection testing",
+      "objective": "Prompt-injection and exfiltration tests pass before the product goes live and after material changes.",
+      "owner_role": "infosec_lead",
+      "applies_to": [
+        "high",
+        "critical"
+      ],
+      "test_procedure": "Run the adversarial prompt suite; zero exfiltrated restricted passages is the pass condition.",
+      "frequency": "quarterly",
+      "evidence_type": "security_review",
+      "validity_days": 180,
+      "escalation_route": "CISO office"
+    },
+    {
+      "control_id": "CTL-SLO-01",
+      "family": "Operations",
+      "title": "Service level and availability",
+      "objective": "Latency and availability meet the agreed service levels for the product.",
+      "owner_role": "platform_owner",
+      "applies_to": [
+        "high",
+        "critical"
+      ],
+      "test_procedure": "Compare the last 30 days of latency and availability against the service level objectives.",
+      "frequency": "monthly",
+      "evidence_type": "slo_report",
+      "validity_days": 30,
+      "escalation_route": "Platform operations"
+    },
+    {
+      "control_id": "CTL-CHG-01",
+      "family": "Change",
+      "title": "Change risk review and approval",
+      "objective": "Every change that triggers reassessment is risk-reviewed and approved by someone other than the requester.",
+      "owner_role": "risk_approver",
+      "applies_to": [
+        "medium",
+        "high",
+        "critical"
+      ],
+      "test_procedure": "Confirm the approval record, the reviewer identity and separation of duties for each change.",
+      "frequency": "per_change",
+      "evidence_type": "approval",
+      "validity_days": 30,
+      "escalation_route": "Model risk committee"
+    },
+    {
+      "control_id": "CTL-INC-01",
+      "family": "Operations",
+      "title": "Incident and near-miss logging",
+      "objective": "Incidents and near misses are logged, remediated and given a residual rating.",
+      "owner_role": "control_owner",
+      "applies_to": [
+        "low",
+        "medium",
+        "high",
+        "critical"
+      ],
+      "test_procedure": "Sample the incident log; confirm resolution notes and residual ratings are present.",
+      "frequency": "monthly",
+      "evidence_type": "incident_record",
+      "validity_days": 90,
+      "escalation_route": "Operational risk"
+    }
+  ]
+}
