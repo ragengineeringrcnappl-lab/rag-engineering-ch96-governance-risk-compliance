@@ -1,0 +1,36 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "namePrefix": {
+      "value": "<set-me>"
+    },
+    "location": {
+      "value": "<set-me>"
+    },
+    "backendImage": {
+      "value": "chapter96-backend:latest"
+    },
+    "secretValue": {
+      "value": "<set-me-secret>"
+    },
+    "pgAdmin": {
+      "value": "govadmin"
+    },
+    "embeddingDeployment": {
+      "value": "text-embedding-3-large"
+    },
+    "chatDeployment": {
+      "value": "gpt-4o-mini"
+    },
+    "ffAzureEmbeddingsEnabled": {
+      "value": false
+    },
+    "ffAzureChatEnabled": {
+      "value": false
+    },
+    "ffEnforceProductionGate": {
+      "value": false
+    }
+  }
+}
